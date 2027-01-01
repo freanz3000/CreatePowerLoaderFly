@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.PoseStack.Pose;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.zurrtum.create.client.foundation.gui.AllIcons;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeCollector.CustomGeometryRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -47,12 +47,12 @@ public class CPLIcons extends AllIcons {
 
     @Override
     public void render(GuiGraphicsExtractor graphics, int x, int y) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ICON_ATLAS, x, y, iconX, iconY, 16, 16, ICON_ATLAS_SIZE, ICON_ATLAS_SIZE);
+        graphics.blit(GuiPipeline.TEXTURED, ICON_ATLAS, x, y, iconX, iconY, 16, 16, ICON_ATLAS_SIZE, ICON_ATLAS_SIZE);
     }
 
     @Override
     public void render(GuiGraphicsExtractor graphics, int x, int y, int color) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, ICON_ATLAS, x, y, iconX, iconY, 16, 16, 16, 16, ICON_ATLAS_SIZE, ICON_ATLAS_SIZE, color);
+        graphics.blit(GuiPipeline.TEXTURED, ICON_ATLAS, x, y, iconX, iconY, 16, 16, 16, 16, ICON_ATLAS_SIZE, ICON_ATLAS_SIZE, color);
     }
 
     @Override
