@@ -92,11 +92,11 @@ public abstract class AbstractChunkLoaderRenderer<T extends AbstractChunkLoaderB
         float time = AnimationTickHolder.getRenderTime(world);
         float speed = be.getSpeed() / 16f;
         if (!active)
-            speed = Mth.clamp(speed, -0.5f, 0.5f);
+            speed = Math.clamp(speed, -0.5f, 0.5f);
         if (speed > 0)
-            speed = Mth.clamp(speed, 0.1f, 8);
+            speed = Math.clamp(speed, 0.1f, 8);
         if (speed < 0)
-            speed = Mth.clamp(speed, -8, 0.1f);
+            speed = Math.clamp(speed, -8, 0.1f);
         float coreAngle = ((time * speed * 3 / 10f) % 360) * Mth.DEG_TO_RAD;
 
         state.core = CachedBuffers.partialFacing(getCorePartial(attached, active), state.blockState, direction)
