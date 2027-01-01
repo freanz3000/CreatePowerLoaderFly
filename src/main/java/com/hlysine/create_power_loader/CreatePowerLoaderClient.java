@@ -8,16 +8,21 @@ import com.zurrtum.create.api.behaviour.BlockEntityBehaviour;
 import com.zurrtum.create.client.foundation.blockEntity.behaviour.tooltip.KineticTooltipBehaviour;
 import com.zurrtum.create.client.ponder.foundation.PonderIndex;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
-
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.core.WritableRegistry;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 public class CreatePowerLoaderClient implements ClientModInitializer {
     @Override
+    @SuppressWarnings("unchecked")
     public void onInitializeClient() {
         CPLPartialModels.register();
-        BlockEntityRendererRegistry.register(CPLBlockEntityTypes.ANDESITE_CHUNK_LOADER, AndesiteChunkLoaderRenderer::new);
-        BlockEntityRendererRegistry.register(CPLBlockEntityTypes.BRASS_CHUNK_LOADER, BrassChunkLoaderRenderer::new);
-        BlockEntityRendererRegistry.register(CPLBlockEntityTypes.EMPTY_ANDESITE_CHUNK_LOADER, EmptyChunkLoaderRenderer::new);
-        BlockEntityRendererRegistry.register(CPLBlockEntityTypes.EMPTY_BRASS_CHUNK_LOADER, EmptyChunkLoaderRenderer::new);
+
+        var rendererRegistry = (WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
+        BlockEntityRenderers.register(rendererRegistry, CPLBlockEntityTypes.ANDESITE_CHUNK_LOADER, AndesiteChunkLoaderRenderer::new);
+        BlockEntityRenderers.register(rendererRegistry, CPLBlockEntityTypes.BRASS_CHUNK_LOADER, BrassChunkLoaderRenderer::new);
+        BlockEntityRenderers.register(rendererRegistry, CPLBlockEntityTypes.EMPTY_ANDESITE_CHUNK_LOADER, EmptyChunkLoaderRenderer::new);
+        BlockEntityRenderers.register(rendererRegistry, CPLBlockEntityTypes.EMPTY_BRASS_CHUNK_LOADER, EmptyChunkLoaderRenderer::new);
 
         // Goggle/hover tooltip ("Speed Requirement", stress impact) and the interactive scroll-wheel
         // value box aren't wired up per-block automatically - each block entity type that wants them
