@@ -29,8 +29,6 @@ All credit for the original design and content goes to [hlysine](https://github.
 
 ## Building
 
-Requires a local copy of the `create-fly` jar placed in `libs/` (not included in this repo). See `build.gradle` for the expected dependency name.
-
 ```
 ./gradlew build
 ```
